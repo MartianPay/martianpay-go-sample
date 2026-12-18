@@ -84,6 +84,26 @@ func (c *Client) UpdateProduct(productID string, params *developer.ProductUpdate
 	return &resp, nil
 }
 
+// GetProductVariantPlanPrice returns the effective override for a variant-plan pair.
+func (c *Client) GetProductVariantPlanPrice(productID, variantID, sellingPlanID string) (*developer.ProductVariantPlanPrice, error) {
+	path := fmt.Sprintf("/v1/products/%s/variants/%s/selling_plans/%s/price", productID, variantID, sellingPlanID)
+	var resp developer.ProductVariantPlanPrice
+	if err := c.sendRequest("GET", path, nil, &resp); err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
+// UpsertProductVariantPlanPrice sets the effective override for a variant-plan pair.
+func (c *Client) UpsertProductVariantPlanPrice(productID, variantID, sellingPlanID string, params *developer.ProductVariantPlanPriceUpsertRequest) (*developer.ProductVariantPlanPrice, error) {
+	path := fmt.Sprintf("/v1/products/%s/variants/%s/selling_plans/%s/price", productID, variantID, sellingPlanID)
+	var resp developer.ProductVariantPlanPrice
+	if err := c.sendRequest("POST", path, params, &resp); err != nil {
+		return nil, err
+	}
+	return &resp, nil
+}
+
 // DeleteProduct permanently deletes an inactive product.
 // Only products with active=false can be deleted. Active products must be deactivated first.
 //

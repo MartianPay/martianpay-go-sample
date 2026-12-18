@@ -133,6 +133,21 @@ type ProductUpdateRequest struct {
 	ProductCreateRequest `json:",inline"`
 }
 
+// ProductVariantPlanPrice is the effective recurring charge for a variant-plan pair.
+type ProductVariantPlanPrice struct {
+	ProductID     string       `json:"product_id"`
+	VariantID     string       `json:"variant_id"`
+	SellingPlanID string       `json:"selling_plan_id"`
+	Price         *AssetAmount `json:"price"`
+	Version       int64        `json:"version"`
+}
+
+// ProductVariantPlanPriceUpsertRequest creates or updates an effective recurring price.
+type ProductVariantPlanPriceUpsertRequest struct {
+	Price           *AssetAmount `json:"price"`
+	ExpectedVersion int64        `json:"expected_version"`
+}
+
 // ProductPublishRequest publishes a product version
 type ProductPublishRequest struct {
 	ExpectedVersion int64 `json:"expected_version"`
