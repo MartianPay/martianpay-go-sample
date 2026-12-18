@@ -232,6 +232,54 @@ type WebhookEndpoint struct {
 	Status string `json:"status"`
 }
 
+// WebhookEndpointListRequest lists webhook endpoints for a merchant.
+type WebhookEndpointListRequest struct {
+	Page     int32 `json:"page"`
+	PageSize int32 `json:"page_size"`
+}
+
+// WebhookEndpointListResponse contains a paginated webhook endpoint list.
+type WebhookEndpointListResponse struct {
+	WebhookEndpoints []WebhookEndpoint `json:"webhook_endpoints"`
+	Total            int32             `json:"total"`
+	Page             int32             `json:"page"`
+	PageSize         int32             `json:"page_size"`
+}
+
+// WebhookDeliveryListRequest lists delivery attempts for one webhook endpoint.
+type WebhookDeliveryListRequest struct {
+	Page     int32 `json:"page"`
+	PageSize int32 `json:"page_size"`
+}
+
+// WebhookDelivery contains the result of one webhook delivery attempt.
+type WebhookDelivery struct {
+	EventID        string `json:"event_id"`
+	EventType      string `json:"event_type"`
+	URL            string `json:"url"`
+	ResponseStatus string `json:"response_status"`
+	ResponseDetail string `json:"response_detail"`
+	Created        int64  `json:"created"`
+}
+
+// WebhookDeliveryListResponse contains paginated delivery attempts for an endpoint.
+type WebhookDeliveryListResponse struct {
+	Deliveries []WebhookDelivery `json:"deliveries"`
+	Total      int32             `json:"total"`
+	Page       int32             `json:"page"`
+	PageSize   int32             `json:"page_size"`
+}
+
+// WebhookEventDeliveriesResponse contains all delivery attempts for one event.
+type WebhookEventDeliveriesResponse struct {
+	Deliveries []WebhookDelivery `json:"deliveries"`
+}
+
+// WebhookRetryResponse is returned when a manual retry has been queued.
+type WebhookRetryResponse struct {
+	Message string `json:"message"`
+}
+
 // GenerateWebhookEndpointID generates a new unique webhook endpoint identifier with the 'wh_' prefix
 func GenerateWebhookEndpointID() string {
 	uniqueString := uniuri.NewLen(WebhookEndpointIDLength)

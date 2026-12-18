@@ -85,6 +85,9 @@ const (
 	PaymentMethodTypeTron          PaymentMethodType = "tron"
 	PaymentMethodTypeWalletConnect PaymentMethodType = "wallet_connect"
 	PaymentMethodTypeCards         PaymentMethodType = "cards"
+	PaymentMethodTypeWechatPay     PaymentMethodType = "wechat_pay"
+	PaymentMethodTypeAlipay        PaymentMethodType = "alipay"
+	PaymentMethodTypeGifpay        PaymentMethodType = "gifpay"
 	PaymentMethodTypeOthers        PaymentMethodType = "others"
 )
 

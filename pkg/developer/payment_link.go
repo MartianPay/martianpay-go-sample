@@ -71,6 +71,12 @@ type PaymentLink struct {
 	PriceRange *PaymentLinkPriceRange `json:"price_range,omitempty"`
 	// TotalPrice is the computed total price (legacy behaviour)
 	TotalPrice *AssetAmount `json:"total_price,omitempty"`
+	// QuantityEditable controls whether buyers can change quantity on checkout.
+	// Existing payment links default to true.
+	QuantityEditable bool `json:"quantity_editable"`
+	// AllowedPaymentMethods restricts payment methods on checkout. An empty list
+	// means all currently available payment methods are allowed.
+	AllowedPaymentMethods []PaymentMethodType `json:"allowed_payment_methods,omitempty"`
 	// Active indicates if the payment link is currently active
 	Active bool `json:"active"`
 	// UpdatedAt is the Unix timestamp when the link was last updated
@@ -129,12 +135,23 @@ type PaymentLinkCreateRequest struct {
 	AddonVariants []PaymentLinkAddonVariantRequest `json:"addon_variants"`
 	// VariantConfig contains UI and default selection metadata
 	VariantConfig map[string]any `json:"variant_config"`
+	// QuantityEditable controls whether buyers can change quantity on checkout.
+	// Defaults to true when omitted.
+	QuantityEditable *bool `json:"quantity_editable,omitempty"`
+	// AllowedPaymentMethods restricts payment methods on checkout. Omit or use an
+	// empty list to allow all payment methods.
+	AllowedPaymentMethods []PaymentMethodType `json:"allowed_payment_methods,omitempty"`
 }
 
 // PaymentLinkUpdateRequest updates a payment link
 type PaymentLinkUpdateRequest struct {
 	// Active indicates whether the payment link is active
 	Active *bool `json:"active"`
+	// QuantityEditable controls whether buyers can change quantity on checkout.
+	QuantityEditable *bool `json:"quantity_editable,omitempty"`
+	// AllowedPaymentMethods updates payment methods allowed on checkout. An empty
+	// list enables all payment methods; omit the field to leave it unchanged.
+	AllowedPaymentMethods *[]PaymentMethodType `json:"allowed_payment_methods,omitempty"`
 }
 
 // PaymentLinkListRequest lists payment links with filters

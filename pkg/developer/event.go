@@ -186,7 +186,7 @@ func GetPayloadAndSignature(event *Event, secret string) ([]byte, string, error)
 
 const (
 	// DefaultTolerance indicates that signatures older than this will be rejected by ConstructEvent.
-	DefaultTolerance time.Duration = 3000000000 * time.Second
+	DefaultTolerance = 5 * time.Minute
 	// signingVersion represents the version of the signature we currently use.
 	signingVersion string = "v1"
 )
